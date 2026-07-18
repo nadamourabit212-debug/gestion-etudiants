@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #f1f5f9; -fx-font-family: 'Segoe UI', system-ui, sans-serif;" 
+            xmlns="http://javafx.com/javafx/21" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.iisga.demo3.controller.StudentCreationController">
+
+    <!-- HEADER -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: linear-gradient(to right, #0b1b3a, #1e3a8a); -fx-padding: 16 40;">
+            <Label style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;" text="📘 Nouvelle Inscription Étudiant" />
+            <Label style="-fx-text-fill: #94a3b8; -fx-font-size: 13px;" text="Remplissez tous les champs obligatoires (*)" />
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background-color: transparent; -fx-padding: 0;">
+            <VBox spacing="25" style="-fx-padding: 25 40 30 40;">
+                
+                <!-- ===== INFORMATIONS ÉTUDIANT ===== -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 14; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 4);">
+                    <Label style="-fx-text-fill: #2563eb; -fx-font-weight: bold; -fx-font-size: 13px;" text="👤 INFORMATIONS ÉTUDIANT" />
+
+                    <GridPane hgap="20" vgap="15">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50" />
+                            <ColumnConstraints percentWidth="50" />
+                        </columnConstraints>
+
+                        <!-- Nom -->
+                        <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Nom *" style="-fx-font-weight: 600;"/>
+                            <TextField fx:id="txt_nom" promptText="Entrez le nom" 
+                                       style="-fx-padding: 10; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 10;"/>
+                        </VBox>
+
+                        <!-- Prénom -->
+                        <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="Prénom *" style="-fx-font-weight: 600;"/>
+                            <TextField fx:id="txt_prenom" promptText="Entrez le prénom" 
+                                       style="-fx-padding: 10; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 10;"/>
+                        </VBox>
+
+                        <!-- CIN -->
+                        <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <Label text="CIN *" style="-fx-font-weight: 600;"/>
+                            <TextField fx:id="txt_cin" promptText="Ex: AA123456" 
+                                       style="-fx-padding: 10; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 10;"/>
+                        </VBox>
+
+                        <!-- Email -->
+                        <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Label text="Email *" style="-fx-font-weight: 600;"/>
+                            <TextField fx:id="txt_email" promptText="exemple@email.com" 
+                                       style="-fx-padding: 10; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 10;"/>
+                        </VBox>
+
+                        <!-- Date de naissance -->
+                        <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                            <Label text="Date de naissance * (16 ans minimum)" style="-fx-font-weight: 600;"/>
+                            <DatePicker fx:id="date_naissance" promptText="Sélectionner une date" 
+                                        style="-fx-padding: 5; -fx-border-color: #e2e8f0; -fx-border-radius: 10;"/>
+                        </VBox>
+                        
+                        <!-- Téléphone -->
+                        <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                            <Label text="Téléphone" style="-fx-font-weight: 600;"/>
+                            <TextField fx:id="txt_tele" promptText="Numéro de téléphone" 
+                                       style="-fx-padding: 10; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 10;"/>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+
+                <!-- ===== TÉLÉPHONES ===== -->
+                <VBox spacing="12" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 14; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 4);">
+                    <Label style="-fx-text-fill: #2563eb; -fx-font-weight: bold; -fx-font-size: 13px;" text="📞 TÉLÉPHONES" />
+
+                    <HBox spacing="15">
+                        <ComboBox fx:id="phoneTypeComboBox" prefWidth="160" promptText="Type"
+                                  style="-fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 4;"/>
+                        <TextField fx:id="txt_tele" promptText="Numéro de téléphone" HBox.hgrow="ALWAYS"
+                                   style="-fx-padding: 10; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-radius: 8;"/>
+                        <Button fx:id="addPhoneButton" onAction="#handleAddPhone" 
+                                style="-fx-background-color: #22c55e; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 8 20; -fx-font-weight: bold; -fx-cursor: hand;"
+                                text="➕ Ajouter"/>
+                    </HBox>
+
+                    <TableView fx:id="phoneTable" prefHeight="100">
+                        <columns>
+                            <TableColumn fx:id="phoneTypeColumn" text="Type" prefWidth="150"/>
+                            <TableColumn fx:id="phoneNumberColumn" text="Téléphone" prefWidth="250"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- ===== AFFECTATION ===== -->
+                <VBox spacing="12" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 14; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 4);">
+                    <Label style="-fx-text-fill: #2563eb; -fx-font-weight: bold; -fx-font-size: 13px;" text="📚 AFFECTATION ACADÉMIQUE" />
+
+                    <HBox spacing="15">
+                        <ComboBox fx:id="filiereComboBox" promptText="Filière" HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 4;"/>
+                        
+                        <!-- ✅ STATUT : ACTIF ET DIPLÔMÉ -->
+                        <ComboBox fx:id="statusComboBox" prefWidth="160" promptText="Statut"
+                                  style="-fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 4;">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="Actif" />
+                                    <String fx:value="Diplômé" />
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </HBox>
+                </VBox>
+
+                <!-- ===== DOCUMENTS ===== -->
+                <VBox spacing="12" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 14; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 4);">
+                    <Label style="-fx-text-fill: #2563eb; -fx-font-weight: bold; -fx-font-size: 13px;" text="📄 DOCUMENTS" />
+
+                    <HBox spacing="15">
+                        <ComboBox fx:id="documentTypeComboBox" prefWidth="160" promptText="Type"
+                                  style="-fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 4;"/>
+                        <Button fx:id="chooseFileButton" onAction="#handleChooseDocument" 
+                                style="-fx-background-color: #f59e0b; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 8 20; -fx-font-weight: bold;"
+                                text="📂 Choisir fichier"/>
+                        <Label fx:id="selectedDocumentLabel" text="Aucun fichier sélectionné" 
+                               style="-fx-text-fill: #64748b; -fx-alignment: center-left;"/>
+                        <Button fx:id="addDocumentButton" onAction="#handleAddDocument" 
+                                style="-fx-background-color: #22c55e; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 8 20; -fx-font-weight: bold;"
+                                text="➕ Ajouter"/>
+                    </HBox>
+
+                    <TableView fx:id="documentTable" prefHeight="100">
+                        <columns>
+                            <TableColumn fx:id="documentNameColumn" text="Nom du fichier" prefWidth="250"/>
+                            <TableColumn fx:id="documentTypeColumn" text="Type" prefWidth="150"/>
+                            <TableColumn fx:id="documentStatusColumn" text="Statut" prefWidth="150"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- ===== MESSAGE D'ERREUR ===== -->
+                <Label fx:id="errorMessageLabel" 
+                       style="-fx-padding: 10; -fx-background-radius: 6; -fx-font-weight: bold;" 
+                       visible="false" 
+                       text=""/>
+
+                <!-- ===== ACTIONS ===== -->
+                <HBox alignment="CENTER_RIGHT" spacing="15">
+                    <Button fx:id="cancelButton" onAction="#handleCancel" 
+                            style="-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-weight: bold; -fx-padding: 10 20; -fx-cursor: hand;" 
+                            text="Annuler" />
+                    <Button fx:id="createButton" onAction="#handleCreateStudent" 
+                            style="-fx-background-color: linear-gradient(to right, #3b82f6, #2563eb); -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12 40; -fx-background-radius: 12; -fx-cursor: hand;" 
+                            text="✅ Créer un étudiant" />
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
